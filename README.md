@@ -2,6 +2,18 @@
 
 A SwiftUI desktop workspace for local chat, notes and document search. This study edition keeps the earlier desktop interface, a research module and the tests for the underlying Swift code. It opens with model requests disabled. You can explore the interface and try scratchpad notes without a server.
 
+## Check model endpoints offline
+
+With model access disabled, the [endpoint rule](Salehman%20AI/App/PublicAccess.swift) rejects even `http://127.0.0.1:11434`. With access enabled, it accepts that address and rejects `http://localhost.example.invalid:11434`.
+
+Run the [URL cases](tools/CheckEndpoints.swift) from the repository root on macOS with Swift 6.2 or newer. The check calls `PublicAccess.permits` directly. It sends no requests and needs no model server or app build.
+
+```sh
+tools/check-endpoints.sh
+```
+
+The [Swift Testing suite](Salehman%20AITests/StudyEditionTests.swift) also checks the disabled transport in Xcode.
+
 ## Build the desktop app
 
 Use an Apple silicon Mac and Xcode with Swift 6 and the macOS 26.5 SDK or newer. Open **Salehman AI.xcodeproj**, select the **Salehman AI** scheme and **My Mac**, then choose **Sign to Run Locally** if prompted.
