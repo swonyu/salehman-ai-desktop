@@ -14,6 +14,7 @@ nonisolated struct PublicAccess: Sendable {
     static func permits(_ url: URL?, enabled: Bool) -> Bool {
         guard enabled, let url, let parts = URLComponents(url: url, resolvingAgainstBaseURL: false),
               parts.scheme == "http", parts.user == nil, parts.password == nil,
+              parts.query == nil, parts.fragment == nil,
               parts.host == "127.0.0.1" || parts.host == "localhost",
               let port = parts.port, (1024...65535).contains(port) else { return false }
         return true

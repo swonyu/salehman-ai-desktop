@@ -8,11 +8,17 @@ enum CheckEndpoints {
         check(local, expected: true)
         check("http://localhost:1024", expected: true)
         check("http://127.0.0.1:65535", expected: true)
+        check("http://localhost:8000/v1/chat/completions", expected: true)
+        check("http://127.0.0.1:11434/api/generate", expected: true)
 
         for address in [
             "http://localhost.example.invalid:11434",
             "http://example.invalid:11434",
             "http://guest@localhost:11434",
+            "http://localhost:8000/v1?q=1/chat/completions",
+            "http://localhost:8000/v1#tab/chat/completions",
+            "http://127.0.0.1:11434?/api/generate",
+            "http://127.0.0.1:11434#/api/generate",
             "https://localhost:11434",
             "http://localhost",
             "http://localhost:1023",

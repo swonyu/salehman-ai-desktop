@@ -40,7 +40,7 @@ Start with the Swift Testing suites named **StudyEditionTests**, **ConnectURLTes
 3. In Settings, set the model name and server. Use `http://127.0.0.1:11434` for an Ollama server on the default port. For a compatible vLLM service, use its own port and model.
 4. Send a short sample question. To turn model requests off again, remove the environment variable and relaunch.
 
-The app accepts HTTP model endpoints at localhost or 127.0.0.1 with an explicit port from 1024 through 65535. It connects over IPv4 and refuses redirects. The server can see prompts and any context sent to it. Its own network use and logging depend on its configuration.
+The app accepts HTTP model endpoints at localhost or 127.0.0.1 with an explicit port from 1024 through 65535. A base path such as `/v1` is allowed. Leave out credentials, query parameters and fragments. The app connects over IPv4 and refuses redirects. The server can see prompts and any context sent to it. Its own network use and logging depend on its configuration.
 
 ## Data and limitations
 

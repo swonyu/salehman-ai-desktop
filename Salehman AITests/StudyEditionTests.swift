@@ -8,7 +8,10 @@ struct StudyEditionTests {
         #expect(!PublicAccess.permits(sample, enabled: false))
         #expect(PublicAccess.permits(sample, enabled: true))
         #expect(PublicAccess.permits(URL(string: "http://localhost:8000/"), enabled: true))
+        #expect(PublicAccess.permits(URL(string: "http://localhost:8000/v1/chat/completions"), enabled: true))
         for text in ["https://example.invalid:8000", "http://127.0.0.1", "file:///tmp",
+                     "http://localhost:8000/v1?q=1/chat/completions",
+                     "http://127.0.0.1:11434#tab/api/generate",
                      "http://localhost:80", "http://localhost.example.org:8000"] {
             #expect(!PublicAccess.permits(URL(string: text), enabled: true))
         }
