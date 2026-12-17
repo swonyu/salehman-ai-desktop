@@ -1,5 +1,7 @@
 # Salehman GE Flips
 
+**[Get the standalone Mac app source](https://github.com/swonyu/ge-flips-desktop)** to use the price viewer and budget calculator without a game client. The instructions below cover the original Java plugin.
+
 This source module adds a Grand Exchange side panel to RuneLite. It ranks items using quoted spreads, configurable tax assumptions, trading volume and price age. The budget planner estimates how many units fit a budget in game currency. Orders and trades stay manual. A quote cannot guarantee a fill or a profit.
 
 ## Test the calculations

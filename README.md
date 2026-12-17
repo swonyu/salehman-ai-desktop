@@ -37,6 +37,10 @@ The app accepts HTTP model endpoints at localhost or 127.0.0.1 with an explicit 
 - The checked-in target leaves microphone access off. Voice controls require a local build with the audio input capability. Language support depends on installed speech resources. Window exclusion may vary across capture tools.
 - Shell execution, automatic app control, web search and live market feeds are disabled. Some inherited controls and research views need services unavailable in this edition. Links you choose to open can still launch your browser.
 
+## GE Flips for Mac
+
+[Open the standalone GE Flips project](https://github.com/swonyu/ge-flips-desktop) for the English and Arabic market viewer and budget calculator. It builds as a Mac app without this workspace, RuneLite or Java.
+
 ## Separate examples
 
 The [Swift framework demo](AIFramework/README.md) runs with generated input. The [RuneLite plugin](runelite-plugin/README.md) has a Java build and a separate [BSD license](runelite-plugin/LICENSE). Its price feed starts disabled. Neither example is needed to build the desktop app.
