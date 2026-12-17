@@ -1,0 +1,14 @@
+.gradle/
+build/
+out/
+.idea/
+*.iml
+.DS_Store
+*.class
+*.jar
+*.zip
+*.log
+.env
+.env.*
+gradle.properties
+local.properties
