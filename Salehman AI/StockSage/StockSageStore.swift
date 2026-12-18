@@ -449,7 +449,7 @@ final class StockSageStore: ObservableObject {
             }
 
             let priorAttempted = attemptedSoFar + cachedHistories.count
-            let chunkWork = Task { () -> (histories: [String: StockSagePriceHistory], built: [StockSageIdea]) in
+            let chunkWork = Task { [weak self, cachedHistories] () -> (histories: [String: StockSagePriceHistory], built: [StockSageIdea]) in
                 let fetched = await StockSageQuoteService.fetchHistories(for: toFetch, onProgress: { [weak self] n in
                     self?.ideasProgress = (current: priorAttempted + n, total: total)
                 })

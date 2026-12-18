@@ -9,10 +9,11 @@ final class SpeechOut: ObservableObject {
 
     @Published private(set) var speakingID: UUID?
     private let synth = AVSpeechSynthesizer()
-    private let delegate = Delegate()
+    // The synthesizer holds its delegate weakly. Own the callbacks for its lifetime.
+    private let speechEvents = SpeechEvents()
 
     private init() {
-        synth.delegate = delegate
+        synth.delegate = speechEvents
     }
 
     func toggle(_ text: String, id: UUID) {
@@ -48,7 +49,7 @@ final class SpeechOut: ObservableObject {
 
     fileprivate func didFinish() { speakingID = nil }
 
-    private final class Delegate: NSObject, AVSpeechSynthesizerDelegate {
+    private final class SpeechEvents: NSObject, AVSpeechSynthesizerDelegate {
         func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
             Task { @MainActor in SpeechOut.shared.didFinish() }
         }

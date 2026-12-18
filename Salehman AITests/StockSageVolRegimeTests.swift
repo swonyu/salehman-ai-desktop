@@ -38,19 +38,19 @@ struct StockSageVolRegimeTests {
 
     // MARK: - Tests
 
-    @Test func flatVolGivesPercentileNearHalfAndMultiplierOne() {
+    @Test func flatVolGivesPercentileNearHalfAndMultiplierOne() throws {
 
         let closes = flatCloses(count: 300)
-        let result = try! #require(VR.regime(closes: closes))
+        let result = try #require(VR.regime(closes: closes))
 
         #expect(result.percentile >= 0.3 && result.percentile <= 0.7)
 
         #expect(abs(result.sizingMultiplier - 1.0) < 0.01)
     }
 
-    @Test func lowThenHighVolGivesElevatedPercentileAndReducedMultiplier() {
+    @Test func lowThenHighVolGivesElevatedPercentileAndReducedMultiplier() throws {
         let closes = lowThenHighVolCloses()
-        let result = try! #require(VR.regime(closes: closes))
+        let result = try #require(VR.regime(closes: closes))
 
         #expect(result.percentile > 0.7)
 
@@ -127,10 +127,10 @@ struct StockSageVolRegimeTests {
         #expect(VR.sizingMultiplier(percentile: 1.0, currentVol: 0.6, medianVol: 0.2) > 0.25)
     }
 
-    @Test func regimeSizingMultiplierNeverBelowFloorEndToEnd() {
+    @Test func regimeSizingMultiplierNeverBelowFloorEndToEnd() throws {
 
         let closes = lowThenHighVolCloses()
-        let result = try! #require(VR.regime(closes: closes))
+        let result = try #require(VR.regime(closes: closes))
         #expect(result.sizingMultiplier >= 0.25 - 1e-12)
         #expect(result.sizingMultiplier < 1.0)
     }

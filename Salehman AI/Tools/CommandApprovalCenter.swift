@@ -19,6 +19,7 @@ final class CommandApprovalCenter: ObservableObject {
     }
 
     private var sessionBypass = false
+    private var resignActiveObserver: NSObjectProtocol?
 
     private static let key = "confirmCommandsEnabled"
 
@@ -30,13 +31,17 @@ final class CommandApprovalCenter: ObservableObject {
             self.confirmationEnabled = UserDefaults.standard.bool(forKey: Self.key)
         }
 
-        NotificationCenter.default.addObserver(
+        resignActiveObserver = NotificationCenter.default.addObserver(
             forName: NSApplication.didResignActiveNotification, object: nil, queue: .main
         ) { [weak self] _ in
             guard let self else { return }
 
             Task { @MainActor in self.sessionBypass = false }
         }
+    }
+
+    isolated deinit {
+        if let resignActiveObserver { NotificationCenter.default.removeObserver(resignActiveObserver) }
     }
 
     func requestApproval(_ command: String) async -> Bool {

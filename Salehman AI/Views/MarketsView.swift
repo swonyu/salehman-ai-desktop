@@ -2068,7 +2068,7 @@ struct MarketsView: View {
         guard !draftSymbol.trimmingCharacters(in: .whitespaces).isEmpty,
               let e = StockSageInput.positiveAmount(draftEntry),
               let st = StockSageInput.positiveAmount(draftStop),
-              let sh = StockSageInput.positiveAmount(draftShares),
+              StockSageInput.positiveAmount(draftShares) != nil,
               e != st,
 
               (draftSide == .long ? st < e : st > e) else { return false }
@@ -2873,7 +2873,7 @@ struct MarketsView: View {
         .overlay(RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous)
             .stroke(DS.Palette.surfaceStroke, lineWidth: 1))
 
-        .onChange(of: store.symbols.map(\.symbol).sorted().joined()) { _ in
+        .onChange(of: store.symbols.map(\.symbol).sorted().joined()) {
             briefing = ""
             briefingGeneratedAt = nil
         }
@@ -3439,9 +3439,6 @@ struct MarketsView: View {
                     ideaMetric("Price", adaptivePrice(idea.price))
                 }
                 if let stop = a.stopPrice, idea.price > 0 {
-
-                    let stopPct = abs(idea.price - stop) / idea.price * 100
-
                     ideaMetric("Stop", adaptivePrice(stop), color: DS.Palette.dangerSoft,
                                sub: String(format: "%+.1f%% away", (stop - idea.price) / idea.price * 100), subColor: DS.Palette.dangerSoft)
                 } else if let stop = a.stopPrice {
@@ -6188,7 +6185,7 @@ struct MarketsView: View {
         let c: Text = Text(" → ").font(font).foregroundStyle(color)
         let d: Text = Text(netLabel).font(font).foregroundStyle(color)
         let e: Text = Text(suffix).font(font).foregroundStyle(color)
-        return a + b + c + d + e
+        return Text("\(a)\(b)\(c)\(d)\(e)")
     }
 
     private func ledgerRow(_ label: String, _ value: String, color: Color) -> some View {

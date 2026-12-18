@@ -60,7 +60,6 @@ enum StockSageAllocationOptimizer {
 
         let n = fundable.count
         let mu = fundable.map(\.evR)
-        let lo = [Double](repeating: 0, count: n)
         let hi = fundable.map(\.boxCap)
 
         let sigma: [Double] = fundable.map { f in

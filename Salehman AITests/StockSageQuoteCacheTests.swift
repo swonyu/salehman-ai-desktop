@@ -7,15 +7,15 @@ import Foundation
 @MainActor
 struct StockSageQuoteCacheTests {
 
-    @Test func roundTripsAndRebuildsSymbolsLosslessly() {
+    @Test func roundTripsAndRebuildsSymbolsLosslessly() throws {
         let t = Date(timeIntervalSince1970: 1_700_000_000)
         let cache = StockSageQuoteCache(entries: [
             .init(symbol: "AAPL", price: 110, previousClose: 100, time: t),
             .init(symbol: "BTC-USD", price: 50, previousClose: 50, time: t),
         ], savedAt: t)
 
-        let data = try! JSONEncoder().encode(cache)
-        let back = try! JSONDecoder().decode(StockSageQuoteCache.self, from: data)
+        let data = try JSONEncoder().encode(cache)
+        let back = try JSONDecoder().decode(StockSageQuoteCache.self, from: data)
         #expect(back == cache)
 
         let syms = cache.symbols(marketFor: { _ in "M" })
@@ -30,15 +30,15 @@ struct StockSageQuoteCacheTests {
         #expect(rebuilt.entries.first { $0.symbol == "AAPL" }?.previousClose == 100)
     }
 
-    @Test func roundTripPreservesIsNewListingFlag() {
+    @Test func roundTripPreservesIsNewListingFlag() throws {
         let t = Date(timeIntervalSince1970: 1_700_000_000)
         let cache = StockSageQuoteCache(entries: [
             .init(symbol: "NEWCO", price: 42, previousClose: 42, time: t, isNewListing: true),
             .init(symbol: "AAPL", price: 110, previousClose: 100, time: t, isNewListing: false),
         ], savedAt: t)
 
-        let data = try! JSONEncoder().encode(cache)
-        let back = try! JSONDecoder().decode(StockSageQuoteCache.self, from: data)
+        let data = try JSONEncoder().encode(cache)
+        let back = try JSONDecoder().decode(StockSageQuoteCache.self, from: data)
         #expect(back == cache)
         #expect(back.entries.first { $0.symbol == "NEWCO" }?.isNewListing == true)
         #expect(back.entries.first { $0.symbol == "AAPL" }?.isNewListing == false)
